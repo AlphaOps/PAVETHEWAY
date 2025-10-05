@@ -1,8 +1,8 @@
 import sgMail from '@sendgrid/mail';
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY);
-
 export const sendOTPEmail = async (email, otp) => {
+  // Set API key fresh each time to ensure it's loaded from env
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
   const msg = {
     to: email,
     from: process.env.SENDGRID_FROM_EMAIL,
@@ -32,6 +32,7 @@ export const sendOTPEmail = async (email, otp) => {
 };
 
 export const sendStatusUpdateEmail = async (email, complaintId, status) => {
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
   const msg = {
     to: email,
     from: process.env.SENDGRID_FROM_EMAIL,
